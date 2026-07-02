@@ -11,6 +11,10 @@ services:
     image: chromadb/chroma:latest
     container_name: cash-chroma
     restart: unless-stopped
+    # ⚡ Bolt: Increase shm_size from default 64MB to 1GB
+    # ChromaDB requires larger shared memory for intensive vector operations.
+    # Expanding it prevents crashes and costly disk thrashing during semantic search.
+    shm_size: '1gb'
     ports:
       - "0.0.0.0:8000:8000"   # Tailscale-accessible; not exposed externally
     volumes:

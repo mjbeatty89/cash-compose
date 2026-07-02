@@ -15,6 +15,10 @@ services:
     image: postgres:15-alpine
     container_name: rxresume-db
     restart: unless-stopped
+    # ⚡ Bolt: Increase shm_size from default 64MB to 1GB
+    # PostgreSQL relies on shared memory for parallel queries and efficient execution.
+    # Expanding it to 1GB prevents performance degradation and disk thrashing.
+    shm_size: '1gb'
     volumes:
       - rxresume_db:/var/lib/postgresql/data
     environment:
